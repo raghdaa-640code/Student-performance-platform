@@ -1,0 +1,225 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4 text-center">🎓 Student Performance Dashboard</h2>
+
+    <!-- ================= CARDS ================= -->
+    <div class="row">
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h6>Current GPA</h6>
+                    <h2>{{ student.current_gpa or 0 }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h6>Predicted GPA</h6>
+                    <h2>
+                        {% if predicted_gpa %}
+                            {{ "%.2f"|format(predicted_gpa) }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h6>Performance</h6>
+                    <h5>{{ level }}</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h6>Dropout Risk</h6>
+                    <h5>{{ risk_level }}</h5>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= AI ADVICE ================= -->
+    <div class="alert alert-info mt-3">
+        <strong>AI Advice:</strong> {{ advice }}
+    </div>
+
+    <!-- ================= CHARTS ================= -->
+    <div class="row mt-4">
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header">Performance</div>
+                <div class="card-body">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header">Study Factors</div>
+                <div class="card-body">
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header">Lifestyle</div>
+                <div class="card-body">
+                    <canvas id="doughnutChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header">Student Profile</div>
+                <div class="card-body">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= CHAT BUTTON ================= -->
+    <button class="btn btn-primary rounded-circle"
+        onclick="toggleChat()"
+        style="position:fixed; right:25px; bottom:25px; width:60px; height:60px;">
+        💬
+    </button>
+
+    <!-- ================= CHAT WINDOW ================= -->
+    <div id="chatWindow" class="card shadow"
+        style="display:none; position:fixed; right:20px; bottom:95px; width:330px; height:430px; z-index:999;">
+
+        <div class="card-header">AI Assistant</div>
+
+        <div class="card-body" id="chatBody" style="overflow-y:auto; height:300px;"></div>
+
+        <div class="card-footer">
+
+            <input id="chatInput" class="form-control" placeholder="Ask anything...">
+
+            <button class="btn btn-success w-100 mt-2" onclick="sendMessage()">
+                Send
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- ================= SAFE JSON ================= -->
+<div id="student-data"
+     data-student='{{ student_data | tojson | safe }}'></div>
+
+<script>
+
+const studentData = JSON.parse(
+    document.getElementById("student-data").dataset.student || "{}"
+);
+
+// ================= VALUES =================
+const score = studentData.previous_gpa || 0;
+const study = studentData.study_hours || 0;
+const attendance = studentData.attendance || 0;
+const assignments = studentData.assignment_completion || 0;
+const sleep = studentData.sleep_hours || 0;
+const social = studentData.social_media_hours || 0;
+const exercise = studentData.exercise_hours || 0;
+
+// ================= CHARTS =================
+new Chart(document.getElementById("barChart"), {
+    type: "bar",
+    data: {
+        labels: ["Performance"],
+        datasets: [{ data: [score] }]
+    }
+});
+
+new Chart(document.getElementById("pieChart"), {
+    type: "pie",
+    data: {
+        labels: ["Study", "Attendance", "Assignments"],
+        datasets: [{ data: [study, attendance, assignments] }]
+    }
+});
+
+new Chart(document.getElementById("doughnutChart"), {
+    type: "doughnut",
+    data: {
+        labels: ["Sleep", "Social", "Exercise"],
+        datasets: [{ data: [sleep, social, exercise] }]
+    }
+});
+
+new Chart(document.getElementById("radarChart"), {
+    type: "radar",
+    data: {
+        labels: ["Study","Attendance","Assignments","Sleep","Social","Exercise"],
+        datasets: [{ data: [study, attendance, assignments, sleep, social, exercise] }]
+    }
+});
+
+// ================= CHAT =================
+function toggleChat() {
+    const chat = document.getElementById("chatWindow");
+    chat.style.display = chat.style.display === "block" ? "none" : "block";
+}
+
+function sendMessage() {
+
+    const input = document.getElementById("chatInput");
+    const message = input.value.trim();
+    if (!message) return;
+
+    const body = document.getElementById("chatBody");
+
+    body.innerHTML += `<div><b>You:</b> ${message}</div>`;
+    input.value = "";
+
+    fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message})
+    })
+    .then(res => res.json())
+    .then(data => {
+        body.innerHTML += `<div><b>AI:</b> ${data.response}</div>`;
+        body.scrollTop = body.scrollHeight;
+    })
+    .catch(() => {
+        body.innerHTML += `<div><b>AI:</b> Server Error</div>`;
+    });
+}
+
+</script>
+
+{% endblock %}

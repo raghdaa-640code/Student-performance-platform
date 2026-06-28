@@ -1,0 +1,49 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Step 4 - School Factors{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h3 class="text-center mb-4">Step 4: School Factors</h3>
+
+    <form method="POST" class="card p-4 shadow">
+
+        <div class="mb-3">
+            <label>Teacher Interaction</label>
+            <select name="teacher_interaction" class="form-control" required>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Teaching Method</label>
+            <input type="text" name="teaching_method" class="form-control" placeholder="e.g. traditional / modern / hybrid" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Class Size</label>
+            <input type="number" name="class_size" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Discipline Level</label>
+            <select name="discipline" class="form-control" required>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+            Next
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

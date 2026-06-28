@@ -1,0 +1,870 @@
+/* ==========================================================
+   EduInsight Professional Dashboard
+========================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#f4f7fb;
+
+    color:#222;
+
+    overflow-x:hidden;
+
+}
+
+
+/* ==============================
+        WRAPPER
+============================== */
+
+.wrapper{
+
+    width:100%;
+
+    min-height:100vh;
+
+}
+
+
+/* ==============================
+        LINKS
+============================== */
+
+a{
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+a:hover{
+
+    text-decoration:none;
+
+}
+
+
+/* ==============================
+        SIDEBAR
+============================== */
+
+.sidebar{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:260px;
+
+    height:100vh;
+
+    background:#182848;
+
+    background:linear-gradient(
+        180deg,
+        #182848,
+        #4b6cb7
+    );
+
+    color:white;
+
+    padding:25px;
+
+    overflow-y:auto;
+
+    box-shadow:5px 0 20px rgba(0,0,0,.15);
+
+}
+
+
+.sidebar .logo{
+
+    font-size:28px;
+
+    font-weight:700;
+
+    margin-bottom:40px;
+
+    text-align:center;
+
+    letter-spacing:1px;
+
+}
+
+
+.sidebar ul{
+
+    list-style:none;
+
+}
+
+
+.sidebar ul li{
+
+    margin-bottom:15px;
+
+}
+
+
+.sidebar ul li a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:14px;
+
+    color:white;
+
+    border-radius:12px;
+
+    transition:.3s;
+
+}
+
+
+.sidebar ul li a:hover{
+
+    background:rgba(255,255,255,.15);
+
+    padding-left:20px;
+
+}
+
+
+/* ==============================
+        MAIN CONTENT
+============================== */
+
+.main{
+
+    margin-left:260px;
+
+    padding:35px;
+
+}
+
+
+/* ==============================
+        TOP BAR
+============================== */
+
+.topbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:35px;
+
+}
+
+
+.topbar h2{
+
+    font-weight:700;
+
+}
+
+
+.topbar .profile{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+
+.topbar img{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+}
+
+
+/* ==============================
+        KPI CARDS
+============================== */
+
+.card-box{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+    height:100%;
+
+}
+
+
+.card-box:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 18px 40px rgba(0,0,0,.15);
+
+}
+
+
+.card-box h6{
+
+    color:#888;
+
+    font-size:14px;
+
+}
+
+
+.card-box h2{
+
+    margin-top:15px;
+
+    font-weight:700;
+
+    color:#2d3e50;
+
+}
+
+
+/* ==============================
+        GRID
+============================== */
+
+.dashboard-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+
+    margin-bottom:35px;
+
+}
+/* ==========================================================
+   CHARTS
+========================================================== */
+
+.chart-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    margin-bottom:25px;
+
+    transition:.3s;
+
+}
+
+.chart-card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.15);
+
+}
+
+.chart-card h5{
+
+    margin-bottom:20px;
+
+    font-weight:600;
+
+    color:#2d3e50;
+
+}
+
+.chart-card canvas{
+
+    width:100% !important;
+
+    height:320px !important;
+
+}
+
+
+/* ==========================================================
+   TABLES
+========================================================== */
+
+.table-card{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.table{
+
+    margin-bottom:0;
+
+}
+
+.table thead{
+
+    background:#4b6cb7;
+
+    color:white;
+
+}
+
+.table th{
+
+    border:none;
+
+    font-weight:600;
+
+}
+
+.table td{
+
+    vertical-align:middle;
+
+}
+
+.table tbody tr{
+
+    transition:.3s;
+
+}
+
+.table tbody tr:hover{
+
+    background:#eef4ff;
+
+}
+
+
+/* ==========================================================
+   BUTTONS
+========================================================== */
+
+.btn-main{
+
+    background:#4b6cb7;
+
+    color:white;
+
+    border:none;
+
+    border-radius:10px;
+
+    padding:10px 24px;
+
+    transition:.3s;
+
+}
+
+.btn-main:hover{
+
+    background:#3558a7;
+
+    color:white;
+
+}
+
+.btn-success-custom{
+
+    background:#1cc88a;
+
+    color:white;
+
+    border:none;
+
+}
+
+.btn-danger-custom{
+
+    background:#e74a3b;
+
+    color:white;
+
+    border:none;
+
+}
+
+.btn-warning-custom{
+
+    background:#f6c23e;
+
+    color:white;
+
+    border:none;
+
+}
+
+
+/* ==========================================================
+   FORMS
+========================================================== */
+
+.form-control{
+
+    border-radius:12px;
+
+    border:1px solid #ddd;
+
+    padding:12px;
+
+    transition:.3s;
+
+}
+
+.form-control:focus{
+
+    border-color:#4b6cb7;
+
+    box-shadow:0 0 10px rgba(75,108,183,.25);
+
+}
+
+
+/* ==========================================================
+   SEARCH BOX
+========================================================== */
+
+.search-box{
+
+    position:relative;
+
+    width:350px;
+
+}
+
+.search-box input{
+
+    padding-left:45px;
+
+}
+
+.search-box i{
+
+    position:absolute;
+
+    left:15px;
+
+    top:14px;
+
+    color:#888;
+
+}
+
+
+/* ==========================================================
+   STATUS BADGES
+========================================================== */
+
+.badge-success{
+
+    background:#1cc88a;
+
+    color:white;
+
+    padding:8px 14px;
+
+    border-radius:20px;
+
+}
+
+.badge-warning{
+
+    background:#f6c23e;
+
+    color:white;
+
+    padding:8px 14px;
+
+    border-radius:20px;
+
+}
+
+.badge-danger{
+
+    background:#e74a3b;
+
+    color:white;
+
+    padding:8px 14px;
+
+    border-radius:20px;
+
+}
+
+
+/* ==========================================================
+   STUDENT PROFILE CARD
+========================================================== */
+
+.profile-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    text-align:center;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.profile-card img{
+
+    width:110px;
+
+    height:110px;
+
+    border-radius:50%;
+
+    margin-bottom:20px;
+
+}
+
+.profile-card h3{
+
+    font-weight:700;
+
+}
+
+.profile-card p{
+
+    color:#777;
+
+}
+
+
+/* ==========================================================
+   ANIMATIONS
+========================================================== */
+
+.fade-up{
+
+    animation:fadeUp .7s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ==========================================================
+   CHATBOT
+========================================================== */
+
+.chat-button{
+
+    position:fixed;
+
+    right:30px;
+
+    bottom:30px;
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:50%;
+
+    background:#4b6cb7;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:28px;
+
+    cursor:pointer;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.25);
+
+    z-index:999;
+
+    transition:.3s;
+
+}
+
+.chat-button:hover{
+
+    transform:scale(1.08);
+
+}
+
+.chat-window{
+
+    position:fixed;
+
+    right:30px;
+
+    bottom:110px;
+
+    width:360px;
+
+    height:500px;
+
+    background:white;
+
+    border-radius:20px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.2);
+
+    display:none;
+
+    overflow:hidden;
+
+    z-index:999;
+
+}
+
+.chat-header{
+
+    background:#4b6cb7;
+
+    color:white;
+
+    padding:18px;
+
+    font-weight:600;
+
+}
+
+.chat-body{
+
+    height:360px;
+
+    overflow-y:auto;
+
+    padding:15px;
+
+}
+
+.chat-footer{
+
+    padding:15px;
+
+    border-top:1px solid #eee;
+
+}
+
+.chat-footer input{
+
+    width:100%;
+
+}
+
+
+/* ==========================================================
+   FOOTER
+========================================================== */
+
+.footer{
+
+    margin-top:50px;
+
+    text-align:center;
+
+    color:#888;
+
+    padding:20px;
+
+}
+
+
+/* ==========================================================
+   SCROLLBAR
+========================================================== */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#4b6cb7;
+
+    border-radius:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#eee;
+
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media(max-width:992px){
+
+.sidebar{
+
+    width:90px;
+
+}
+
+.sidebar .logo{
+
+    font-size:18px;
+
+}
+
+.sidebar ul li a{
+
+    justify-content:center;
+
+}
+
+.sidebar ul li a span{
+
+    display:none;
+
+}
+
+.main{
+
+    margin-left:90px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.main{
+
+    margin-left:0;
+
+    padding:20px;
+
+}
+
+.sidebar{
+
+    position:relative;
+
+    width:100%;
+
+    height:auto;
+
+}
+
+.topbar{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:15px;
+
+}
+
+.search-box{
+
+    width:100%;
+
+}
+
+.chart-card canvas{
+
+    height:250px !important;
+
+}
+
+.chat-window{
+
+    width:95%;
+
+    right:2.5%;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.dashboard-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.card-box{
+
+    text-align:center;
+
+}
+
+.profile-card{
+
+    padding:20px;
+
+}
+
+}

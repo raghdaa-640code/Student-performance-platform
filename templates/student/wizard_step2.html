@@ -1,0 +1,41 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Step 2 - Study Factors{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h3 class="text-center mb-4">Step 2: Study Factors</h3>
+
+    <form method="POST" class="card p-4 shadow">
+
+        <div class="mb-3">
+            <label>Study Hours per Day</label>
+            <input type="number" name="study_hours" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Study Style</label>
+            <input type="text" name="study_style" class="form-control" placeholder="e.g. visual / reading / practice" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Attendance (%)</label>
+            <input type="number" name="attendance" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Assignment Completion (%)</label>
+            <input type="number" name="assignment_completion" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+            Next
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

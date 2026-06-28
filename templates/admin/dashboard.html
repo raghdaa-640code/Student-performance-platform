@@ -1,0 +1,92 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="main">
+
+    <!-- =========================
+         TOP HEADER
+    ========================== -->
+    <div class="topbar">
+
+        <div>
+            <h2>🧠 Admin Control Panel</h2>
+            <p class="text-muted">AI Analytics & Student Management System</p>
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         KPI CARDS
+    ========================== -->
+    <div class="dashboard-grid fade-up">
+
+        <div class="card-box">
+            <h6>Total Students</h6>
+            <h2>{{ stats.total }}</h2>
+        </div>
+
+        <div class="card-box">
+            <h6>Avg Score</h6>
+            <h2>{{ stats.avg_score | round(2) }}</h2>
+        </div>
+
+        <div class="card-box">
+            <h6>Max Score</h6>
+            <h2>{{ stats.max_score }}</h2>
+        </div>
+
+        <div class="card-box">
+            <h6>Min Score</h6>
+            <h2>{{ stats.min_score }}</h2>
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         STUDENTS TABLE
+    ========================== -->
+
+    <div class="card-box mt-4">
+
+        <h4>📋 Students List</h4>
+
+        <table class="table table-hover mt-3">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Stage</th>
+                    <th>Department</th>
+                    <th>GPA</th>
+                    <th>Study Hours</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for s in students %}
+
+                <tr>
+                    <td>{{ s.id }}</td>
+                    <td>{{ s.educational_stage }}</td>
+                    <td>{{ s.department }}</td>
+                    <td>{{ s.previous_gpa }}</td>
+                    <td>{{ s.study_hours }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Review Data{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h3 class="text-center mb-4">Review Your Data</h3>
+
+    <form method="POST" class="card p-4 shadow">
+
+        <!-- ===================== -->
+        <!-- STEP 1 -->
+        <!-- ===================== -->
+        <h5>Academic Information</h5>
+
+        <p><b>Educational Stage:</b> {{ data.step1.education_stage }}</p>
+        <p><b>Department:</b> {{ data.step1.department }}</p>
+        <p><b>Academic Year:</b> {{ data.step1.academic_year }}</p>
+        <p><b>Previous GPA:</b> {{ data.step1.previous_gpa }}</p>
+        <p><b>Current GPA:</b> {{ data.step1.current_gpa }}</p>
+
+        <hr>
+
+        <!-- ===================== -->
+        <!-- STEP 2 -->
+        <!-- ===================== -->
+        <h5>Study Factors</h5>
+
+        <p><b>Study Hours:</b> {{ data.step2.study_hours }}</p>
+        <p><b>Study Style:</b> {{ data.step2.study_style }}</p>
+        <p><b>Attendance:</b> {{ data.step2.attendance }}</p>
+        <p><b>Assignment Completion:</b> {{ data.step2.assignment_completion }}</p>
+
+        <hr>
+
+        <!-- ===================== -->
+        <!-- STEP 3 -->
+        <!-- ===================== -->
+        <h5>Family Factors</h5>
+
+        <p><b>Father Education:</b> {{ data.step3.father_education }}</p>
+        <p><b>Mother Education:</b> {{ data.step3.mother_education }}</p>
+        <p><b>Family Support:</b> {{ data.step3.family_support }}</p>
+        <p><b>Internet Access:</b> {{ data.step3.internet_access }}</p>
+
+        <hr>
+
+        <!-- ===================== -->
+        <!-- STEP 4 -->
+        <!-- ===================== -->
+        <h5>School Factors</h5>
+
+        <p><b>Teacher Interaction:</b> {{ data.step4.teacher_interaction }}</p>
+        <p><b>Teaching Method:</b> {{ data.step4.teaching_method }}</p>
+        <p><b>Class Size:</b> {{ data.step4.class_size }}</p>
+        <p><b>Discipline:</b> {{ data.step4.discipline }}</p>
+
+        <hr>
+
+        <!-- ===================== -->
+        <!-- STEP 5 -->
+        <!-- ===================== -->
+        <h5>Lifestyle</h5>
+
+        <p><b>Sleep Hours:</b> {{ data.step5.sleep_hours }}</p>
+        <p><b>Social Media Hours:</b> {{ data.step5.social_media_hours }}</p>
+        <p><b>Exercise Hours:</b> {{ data.step5.exercise_hours }}</p>
+
+        <hr>
+
+        <button type="submit" class="btn btn-success w-100">
+            Submit & Go to Dashboard
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

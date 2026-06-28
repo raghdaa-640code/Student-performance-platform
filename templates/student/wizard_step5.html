@@ -1,0 +1,37 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Step 5 - Lifestyle{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h3 class="text-center mb-4">Step 5: Lifestyle Factors</h3>
+
+    <form method="POST" class="card p-4 shadow">
+
+        <div class="mb-3">
+            <label>Sleep Hours per Day</label>
+            <input type="number" name="sleep_hours" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Social Media Hours per Day</label>
+            <input type="number" name="social_media_hours" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Exercise Hours per Week</label>
+            <input type="number" name="exercise_hours" class="form-control" required>
+        </div>
+
+        <!-- 🔥 مهم: آخر خطوة -->
+        <button type="submit" class="btn btn-success w-100">
+            Finish
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

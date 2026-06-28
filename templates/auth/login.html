@@ -1,0 +1,73 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<div class="container-box">
+
+    <div class="card p-5 shadow" style="width:430px; margin:auto; margin-top:80px;">
+
+        <div class="text-center mb-4">
+            <h2 class="fw-bold text-primary">EduInsight</h2>
+            <p class="text-muted">Student Performance Analytics Platform</p>
+        </div>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-warning">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- 🔥 FIXED FORM ACTION -->
+        <form method="POST" action="{{ url_for('auth.login') }}">
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input
+                    type="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-primary w-100">
+                Login
+            </button>
+
+        </form>
+
+        <hr>
+
+        <p class="text-center mb-0">
+            Don't have an account?
+            <a href="{{ url_for('auth.register') }}">
+                Register
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

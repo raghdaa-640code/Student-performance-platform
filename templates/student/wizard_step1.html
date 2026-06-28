@@ -1,0 +1,83 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Step 1 - Academic Information{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h3 class="mb-4 text-center">Step 1: Academic Information</h3>
+
+    <form method="POST" class="card p-4 shadow">
+
+        <input type="hidden" name="step" value="1">
+
+        <!-- Educational Stage -->
+        <div class="mb-3">
+            <label class="form-label">Educational Stage</label>
+            <input
+                type="text"
+                name="education_stage"
+                class="form-control"
+                placeholder="e.g. University"
+                required>
+        </div>
+
+        <!-- Department -->
+        <div class="mb-3">
+            <label class="form-label">Department</label>
+            <input
+                type="text"
+                name="department"
+                class="form-control"
+                placeholder="e.g. Computer Science"
+                required>
+        </div>
+
+        <!-- Academic Year -->
+        <div class="mb-3">
+            <label class="form-label">Academic Year</label>
+            <input
+                type="text"
+                name="academic_year"
+                class="form-control"
+                placeholder="e.g. Third Year"
+                required>
+        </div>
+
+        <!-- Previous GPA -->
+        <div class="mb-3">
+            <label class="form-label">Previous GPA</label>
+            <input
+                type="number"
+                step="0.01"
+                min="0"
+                max="4"
+                name="previous_gpa"
+                class="form-control"
+                placeholder="Enter your previous GPA"
+                required>
+        </div>
+
+        <!-- Current GPA -->
+        <div class="mb-3">
+            <label class="form-label">Current GPA (Optional)</label>
+            <input
+                type="number"
+                step="0.01"
+                min="0"
+                max="4"
+                name="current_gpa"
+                class="form-control"
+                placeholder="Enter your current GPA">
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+            Next
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Student Form{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">Student Information Form</h2>
+
+    <form method="POST" class="card p-4 shadow">
+
+        <!-- Flash Message -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-success">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <h5 class="mb-3">Academic Information</h5>
+
+        <!-- Educational Stage -->
+        <div class="mb-3">
+            <label class="form-label">Educational Stage</label>
+            <input type="text" name="education_stage" class="form-control" required>
+        </div>
+
+        <!-- Department -->
+        <div class="mb-3">
+            <label class="form-label">Department</label>
+            <input type="text" name="department" class="form-control" required>
+        </div>
+
+        <!-- Academic Year -->
+        <div class="mb-3">
+            <label class="form-label">Academic Year</label>
+            <input type="text" name="academic_year" class="form-control" required>
+        </div>
+
+        <!-- Previous GPA -->
+        <div class="mb-3">
+            <label class="form-label">Previous GPA</label>
+            <input type="number" step="0.01" name="previous_gpa" class="form-control" required>
+        </div>
+
+        <!-- Current GPA (optional) -->
+        <div class="mb-3">
+            <label class="form-label">Current GPA (Optional)</label>
+            <input type="number" step="0.01" name="current_gpa" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+            Save Student Data
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
